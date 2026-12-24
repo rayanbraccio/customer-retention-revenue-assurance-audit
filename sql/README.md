@@ -22,6 +22,7 @@ The table must retain the column names supplied in the CSV.
 2. `02_executive_kpis.sql`
 3. `03_churn_segmentation.sql`
 4. `04_priority_segment_and_revenue.sql`
+5. [Selection rules and coverage](05_retention_decision.sql)
 
 Each file is read-only and can be executed independently after the table has been created.
 
@@ -34,15 +35,10 @@ Each file is read-only and can be executed independently after the table has bee
 - Churned-account MRR: $139,130.85
 - Priority segment: 1,138 customers, 716 churns, 62.92% churn
 
-## Validation status
+## Validation
 
-The package was executed end to end against the cleaned dataset rebuilt from
-`data/raw/WA_Fn-UseC_-Telco-Customer-Churn.csv`.
+From the repository root, run `python3 scripts/verify_analysis.py`. The script executes all five SQL files in memory and checks the published totals. The five files return 20 result sets.
 
-The rebuilt CSV matched the repository's processed dataset byte for byte. All
-18 SQL result sets reconciled to the published case-study controls, including
-the contract, payment, service, lifecycle, priority-segment and revenue views.
+Query 04 works in integer cents and uses half-even rounding for the monthly revenue scenarios. At 10% of $139,130.85, that gives $13,913.08. The annualized estimate applies the percentage before rounding.
 
-The sensitivity calculation in `04_priority_segment_and_revenue.sql` uses
-integer cents and half-even rounding so the 10% monthly scenario reconciles to
-the published `$13,913.08` value rather than SQLite's default `$13,913.09`.
+Query 05 first compares churn inside and outside the rule within the same customer pool. It then counts the overlap and union of the two rules. The 589 accounts that meet both criteria enter the combined total once. The historical comparison cannot tell us whether an intervention would have retained these customers.

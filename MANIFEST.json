@@ -19,7 +19,11 @@
     "priority_segment_customers": 1138,
     "priority_segment_churned": 716,
     "priority_segment_churn_rate_pct": 62.92,
-    "priority_segment_churned_account_mrr": 61358.05
+    "priority_segment_churned_account_mrr": 61358.05,
+    "early_fiber_exits_outside_rule": 217,
+    "combined_customers": 1465,
+    "combined_departures": 933,
+    "combined_monthly_exposure": 79452.05
   },
   "files": {
     "data/processed/telco_customer_churn_clean.csv": {
@@ -38,13 +42,33 @@
       "bytes": 2850,
       "sha256": "62b25b9def241cc25e9a17e175b445b5f4b03b573d5ebf6fe16c6d46e51734bc"
     },
-    "README.md": {
-      "bytes": 769,
-      "sha256": "376269a5fc9d7fcedae9bc79734d0b8dbdfd1fe7ef5d4c56bd5b0c898ae2e172"
-    },
     "scripts/build_clean_dataset.py": {
       "bytes": 7641,
       "sha256": "c9d7ca1208e848818187e43c684ad10e2d98cad667add7cae50b8cf79a284e78"
+    },
+    "docs/DATA_PACKAGE_README.md": {
+      "bytes": 769,
+      "sha256": "376269a5fc9d7fcedae9bc79734d0b8dbdfd1fe7ef5d4c56bd5b0c898ae2e172"
+    },
+    "README.md": {
+      "bytes": 5340,
+      "sha256": "cfe6c28f5c17407e0b91234cc96b366ba9d596afd2b5310abf8bdf9233bdde9a"
+    },
+    "sql/README.md": {
+      "bytes": 1684,
+      "sha256": "d49ccb191de4f57ae15ba76c09a34a14c0d45f89ee9e4d99c4c497964671e59c"
+    },
+    "sql/05_retention_decision.sql": {
+      "bytes": 4466,
+      "sha256": "25719855ec52bfa1c026e3ebf78cfe4ffecec91881264067002ff8eff9f3ea55"
+    },
+    "scripts/verify_analysis.py": {
+      "bytes": 5673,
+      "sha256": "9ebb897e59587af3d2d7a86730fe5a7d92cb22c5981be3515edd13e52dd2aced"
+    },
+    "Case_Study_01_Customer_Churn_Analysis.pdf": {
+      "bytes": 170330,
+      "sha256": "dfcbb8b39d4058cdd0934ea83a548d5fe5613a1271e1f25d65e9ebf227384a5a"
     }
   }
 }
